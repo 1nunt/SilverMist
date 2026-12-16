@@ -5,7 +5,7 @@ Tema em tons de prata para Windows 11 x64. O dock tem 52 px de altura e ícones 
 ## Copie este prompt para seu agente de IA
 
 ```text
-Instale e configure o Silver Mist no meu Windows 11 usando https://github.com/1nunt/SilverMist. Leia o README e revise o Setup.ps1 antes de executar. Verifique compatibilidade, faça backup e instale as dependências pelas fontes oficiais. Aplique o dock compacto, barra superior, relógio, player, ícones, busca de vidro, Iniciar, notificações, Explorer e papel de parede. Ajuste as posições ao meu monitor e à escala do Windows. Preserve meus atalhos, contas e outros widgets. Peça autorização para elevação e extensões do sistema, sem desativar proteções. Teste cada componente e me informe o que ficou pendente, onde está o backup e como restaurar.
+Instale o Silver Mist no meu Windows 11 a partir de https://github.com/1nunt/SilverMist. Leia o README e revise o Setup.ps1. Faça backup e use fontes oficiais. Detecte os monitores, resolução, escala, orientação e posição sem alterar meu arranjo. Aplique o tema completo na tela principal com YASB, relógio, player, busca, Explorer, Iniciar e notificações. Use a mesma barra nativa compacta do Windows com Windhawk em todas as telas, mostrando todos os apps abertos e os indicadores prateados. Se houver uma segunda tela vertical, aplique Portrait/Mist.png em Preencher somente nela e centralize o relógio com data no alto usando as coordenadas do diagnóstico. Desative apenas os skins antigos Top, Quick, Player e Dock de SilverMist\Portrait. Não duplique a barra superior, o player nem os atalhos. Se a segunda tela for horizontal, preserve o fundo dela e use a mesma barra nativa. Se houver só uma tela, ignore a etapa secundária. Preserve meus atalhos e outros widgets. Peça autorização para elevação e extensões do sistema. Teste com um app aberto em cada tela, confira os indicadores e informe o caminho do backup, como restaurar e qualquer pendência.
 ```
 
 O agente precisa ter acesso local ao Windows. [Abrir só o prompt](PROMPT.txt) · [Baixar o pacote](https://github.com/1nunt/SilverMist/archive/refs/heads/main.zip)
@@ -54,13 +54,24 @@ O script salva os arquivos substituídos e valores anteriores em uma pasta exclu
 - Confira a transparência do dock, Iniciar, calendário e pastas. Se necessário, encerre a sessão depois de salvar seu trabalho. O dock preserva os apps fixados. Há ícones para Iniciar, Explorer, Firefox, PowerShell, Spotify, Windhawk e Codex. Outros apps podem manter as cores. Para personalizar as pastas individuais, use os arquivos de Icons nas propriedades das pastas compatíveis.
 - Habilite a inicialização dos widgets com o Windows conforme a preferência do usuário. O cursor ElegantDark depende de um pacote separado e pode ser selecionado nas propriedades do mouse se disponível. O [Layer](https://github.com/1nunt/Layer/releases/latest) é opcional para trocar wallpapers. Nenhuma chave de API é necessária para o tema.
 
+## Segundo monitor
+
+O diagnóstico mostra as telas detectadas e as coordenadas do relógio. Com duas ou mais telas, `-Apply` salva e configura `MMTaskbarEnabled=1` e `MMTaskbarMode=0`. Com uma única tela, preserva esses valores. O Windhawk aplica o mesmo estilo às barras nativas, com indicadores visíveis também no monitor principal.
+
+### Ativação pelo agente
+
+1. Use a área de trabalho estendida. Confira em **Configurações → Personalização → Barra de tarefas → Comportamentos** se a barra aparece em todas as telas e se os aplicativos abertos aparecem em todas as barras. Preserve o alinhamento físico dos monitores. Se a mudança não aparecer, salve o trabalho e entre novamente na sessão.
+2. Se encontrar uma instalação anterior, descarregue no Rainmeter somente `SilverMist\Portrait\Top`, `Quick`, `Player` e `Dock` desse grupo. Se o dock antigo ocultou a barra nativa, encerre a sessão e entre novamente. Não execute o antigo SecondaryBar.ps1. Deixe o YASB apenas na principal.
+3. Em uma tela secundária vertical, o instalador copia [o fundo vertical](Portrait/Mist.png) para `%LOCALAPPDATA%\SilverMist\Portrait\Mist.png`. Em Personalização → Plano de fundo, escolha Imagem e atribua o fundo ao monitor correto pelo menu de contexto. Use **Preencher** para evitar bordas. O ajuste de encaixe do Windows é global, portanto confira também o enquadramento da tela principal. Se a segunda tela for horizontal, preserve seu fundo e pule o relógio vertical.
+4. Atualize os skins no Rainmeter. Carregue `SilverMist\Portrait\Time\Time.ini` e use X e Y indicados pelo diagnóstico. A caixa mede 600 × 215 e usa os dígitos da pasta Clock. Em 1080 × 1920, a origem da caixa fica 240 px à direita e 238 px abaixo da origem da tela. Some a origem real, inclusive se negativa. Confira o alinhamento com a escala local. Se houver várias telas verticais, escolha uma para o relógio.
+5. Abra uma janela em cada monitor. Confirme que os dois aplicativos aparecem nas duas barras, que o indicador acompanha a janela ativa e que só existe uma barra inferior em cada monitor.
+
 ## Restaurar
 
-Descarregue os dois skins e selecione o tema anterior do Flow. Use apenas o backup criado localmente para essa instalação. A restauração sobrescreve edições posteriores nos itens gerenciados.
+Descarregue Clock, Music e, se ativo, Portrait\Time e selecione o tema anterior do Flow. Use apenas o backup criado localmente para essa instalação. A restauração sobrescreve edições posteriores nos itens gerenciados.
 
 ```powershell
 .\Setup.ps1 -Restore "$env:LOCALAPPDATA\SilverMist\Backups\SUBSTITUA-PELO-ID"
 ```
 
-Reponha o papel de parede, a posição dos widgets e as preferências manuais anotadas. Recarregue o YASB. Desabilite apenas os mods adicionados para o tema e, se instalado para esse fim, use o desinstalador oficial do ExplorerBlurMica. A restauração não desinstala programas nem extensões.
-
+Reponha o fundo de cada monitor, o modo de encaixe, a posição dos widgets e as preferências manuais anotadas. Recarregue o YASB. Desabilite apenas os mods adicionados para o tema e, se instalado para esse fim, use o desinstalador oficial do ExplorerBlurMica. A restauração não desinstala programas nem extensões.

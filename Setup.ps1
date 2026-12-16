@@ -24,6 +24,30 @@ if($ExplorerDir){
  $files['config.ini']="$ExplorerDir\config.ini"
 }
 $changes=@()
+if(!$Restore){
+ Add-Type -AssemblyName System.Windows.Forms
+ $screens=@([Windows.Forms.Screen]::AllScreens)
+ $vertical=@($screens|Where-Object {!$_.Primary -and $_.Bounds.Height -gt $_.Bounds.Width})
+ foreach($screen in $screens){
+  Write-Host "$($screen.DeviceName) principal=$($screen.Primary) $($screen.Bounds)"
+ }
+ if($screens.Count -gt 1){
+  $advanced='HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+  $changes+=@{Key=$advanced;Name='MMTaskbarEnabled';Value=1}
+  $changes+=@{Key=$advanced;Name='MMTaskbarMode';Value=0}
+  Write-Host 'Barras nativas com todos os aplicativos em todas as telas.'
+ }
+ if($vertical.Count){
+  $files['Portrait\Mist.png']="$root\Portrait\Mist.png"
+  $files['Portrait\Time\Time.ini']="$Skins\SilverMist\Portrait\Time\Time.ini"
+  foreach($screen in $vertical){
+   $b=$screen.Bounds
+   $x=$b.X+[int][math]::Round(($b.Width-600)/2)
+   $y=$b.Y+[int][math]::Round($b.Height*238/1920)
+   Write-Host "$($screen.DeviceName) SilverMist\Portrait\Time X=$x Y=$y"
+  }
+ }
+}
 $missing=@()
 foreach($mod in $mods.PSObject.Properties){
  $key="$base\$($mod.Name)"
@@ -95,4 +119,3 @@ foreach($m in $mods.PSObject.Properties.Name){
  if(Test-Path "$base\$m"){Set-ItemProperty "$base\$m" SettingsChangeTime ([int][DateTimeOffset]::UtcNow.ToUnixTimeSeconds())}
 }
 Write-Host 'Conclua a ativacao ou restaure a selecao dos temas conforme README.md.'
-
